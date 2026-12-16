@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Catch My Name</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .game {
+      width: min(900px, 100%);
+      text-align: center;
+      border: 2px solid #fff;
+      padding: 20px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      letter-spacing: 3px;
+    }
+
+    .instructions {
+      line-height: 1.5;
+      color: #ddd;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 30px;
+      margin: 18px 0;
+      font-weight: bold;
+    }
+
+    .target {
+      min-height: 35px;
+      font-size: 22px;
+      letter-spacing: 5px;
+    }
+
+    #arena {
+      position: relative;
+      height: 380px;
+      overflow: hidden;
+      border: 2px solid #fff;
+      background: #000;
+      touch-action: manipulation;
+    }
+
+    .letter {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: #fff;
+      color: #000;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .letter:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    #startButton {
+      margin-top: 18px;
+      padding: 12px 28px;
+      border: 2px solid #fff;
+      background: #fff;
+      color: #000;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #startButton:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    #message {
+      min-height: 24px;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+      #arena {
+        height: 340px;
+      }
+
+      .letter {
+        width: 42px;
+        height: 42px;
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="game">
+    <h1>CATCH MY NAME</h1>
+
+    <p class="instructions">
+      Catch the letters in the correct order to form
+      <strong>CHAN MIN TUN</strong>.<br>
+      Be careful: the letters move away from your mouse!
+    </p>
+
+    <div class="stats">
+      <span>LEVEL: <span id="level">1</span></span>
+      <span>SCORE: <span id="score">0</span></span>
+      <span>TIME: <span id="time">60</span>s</span>
+    </div>
+
+    <div class="target" id="progress">_ _ _ _ &nbsp; _ _ _ &nbsp; _ _ _</div>
+
+    <p id="nextLetter">NEXT LETTER: C</p>
+
+    <div id="arena" aria-label="Game area"></div>
+
+    <button id="startButton">START GAME</button>
+
+    <p id="message" aria-live="polite">
+      Press START GAME to begin.
+    </p>
+  </main>
+
+  <script>
+    const FULL_NAME = "CHAN MIN TUN";
+    const LETTERS = FULL_NAME.replaceAll(" ", "").split("");
+
+    const arena = document.getElementById("arena");
+    const levelDisplay = document.getElementById("level");
+    const scoreDisplay = document.getElementById("score");
+    const timeDisplay = document.getElementById("time");
+    const progressDisplay = document.getElementById("progress");
+    const nextDisplay = document.getElementById("nextLetter");
+    const startButton = document.getElementById("startButton");
+    const message = document.getElementById("message");
+
+    let level = 1;
+    let score = 0;
+    let nextIndex = 0;
+    let timeRemaining = 60;
+    let letters = [];
+    let playing = false;
+    let lastFrame = 0;
+    let animationId = 0;
+    let timerId = 0;
+
+    function randomBetween(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function updateDisplay() {
+      levelDisplay.textContent = level;
+      scoreDisplay.textContent = score;
+      timeDisplay.textContent = timeRemaining;
+
+      let letterIndex = 0;
+      let output = "";
+
+      for (const character of FULL_NAME) {
+        if (character === " ") {
+          output += "   ";
+        } else {
+          output += letterIndex < nextIndex ? character + " " : "_ ";
+          letterIndex++;
+        }
+      }
+
+      progressDisplay.textContent = output;
+      progressDisplay.style.whiteSpace = "pre-wrap";
+
+      nextDisplay.textContent =
+        nextIndex < LETTERS.length
+          ? "NEXT LETTER: " + LETTERS[nextIndex]
+          : "NAME COMPLETE!";
+    }
+
+    function createLetters() {
+      arena.replaceChildren();
+      letters = [];
+
+      const size = window.innerWidth <= 600 ? 42 : 48;
+      const maxX = Math.max(0, arena.clientWidth - size);
+      const maxY = Math.max(0, arena.clientHeight - size);
+
+      LETTERS.forEach((character, index) => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "letter";
+        button.textContent = character;
+        button.setAttribute("aria-label", "Catch letter " + character);
+
+        arena.appendChild(button);
+
+        const angle = randomBetween(0, Math.PI * 2);
+        const speed = randomBetween(130, 190) + (level - 1) * 35;
+
+        const letter = {
+          character,
+          index,
+          element: button,
+          x: randomBetween(0, maxX),
+          y: randomBetween(0, maxY),
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          caught: false
+        };
+
+        button.style.left = letter.x + "px";
+        button.style.top = letter.y + "px";
+
+        button.addEventListener("click", () => {
+          catchLetter(letter);
+        });
+
+        letters.push(letter);
+      });
+    }
+
+    function catchLetter(letter) {
+      if (!playing || letter.caught) return;
+
+      // Matching the character allows either matching N to be caught.
+      if (letter.character === LETTERS[nextIndex]) {
+        letter.caught = true;
+        letter.element.remove();
+
+        nextIndex++;
+        score += 10;
+
+        message.textContent = "GOOD CATCH!";
+        updateDisplay();
+
+        if (nextIndex === LETTERS.length) {
+          completeLevel();
+        }
+      } else {
+        timeRemaining = Math.max(0, timeRemaining - 3);
+        message.textContent = "WRONG LETTER! -3 SECONDS";
+        updateDisplay();
+
+        if (timeRemaining === 0) {
+          endGame();
+        }
+      }
+    }
+
+    function completeLevel() {
+      score += 50;
+      level++;
+      nextIndex = 0;
+      timeRemaining += 10;
+
+      message.textContent = "LEVEL COMPLETE! +10 SECONDS";
+      createLetters();
+      updateDisplay();
+    }
+
+    function moveLetters(timestamp) {
+      if (!playing) return;
+
+      if (!lastFrame) {
+        lastFrame = timestamp;
+      }
+
+      const delta = Math.min((timestamp - lastFrame) / 1000, 0.05);
+      lastFrame = timestamp;
+
+      letters.forEach(letter => {
+        if (letter.caught) return;
+
+        const width = letter.element.offsetWidth;
+        const height = letter.element.offsetHeight;
+
+        const maxX = Math.max(0, arena.clientWidth - width);
+        const maxY = Math.max(0, arena.clientHeight - height);
+
+        letter.x += letter.vx * delta;
+        letter.y += letter.vy * delta;
+
+        if (letter.x <= 0) {
+          letter.x = 0;
+          letter.vx = Math.abs(letter.vx);
+        }
+
+        if (letter.x >= maxX) {
+          letter.x = maxX;
+          letter.vx = -Math.abs(letter.vx);
+        }
+
+        if (letter.y <= 0) {
+          letter.y = 0;
+          letter.vy = Math.abs(letter.vy);
+        }
+
+        if (letter.y >= maxY) {
+          letter.y = maxY;
+          letter.vy = -Math.abs(letter.vy);
+        }
+
+        letter.element.style.left = letter.x + "px";
+        letter.element.style.top = letter.y + "px";
+      });
+
+      animationId = requestAnimationFrame(moveLetters);
+    }
+
+    // Mouse avoidance makes the letters harder to catch.
+    arena.addEventListener("pointermove", event => {
+      if (!playing || event.pointerType !== "mouse") return;
+
+      const bounds = arena.getBoundingClientRect();
+      const mouseX = event.clientX - bounds.left;
+      const mouseY = event.clientY - bounds.top;
+
+      letters.forEach(letter => {
+        if (letter.caught) return;
+
+        const centerX = letter.x + letter.element.offsetWidth / 2;
+        const centerY = letter.y + letter.element.offsetHeight / 2;
+
+        const dx = centerX - mouseX;
+        const dy = centerY - mouseY;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance > 0 && distance < 75) {
+          const speed = Math.min(
+            340,
+            Math.max(150, Math.hypot(letter.vx, letter.vy))
+          );
+
+          letter.vx = (dx / distance) * speed;
+          letter.vy = (dy / distance) * speed;
+        }
+      });
+    });
+
+    function startGame() {
+      cancelAnimationFrame(animationId);
+      clearInterval(timerId);
+
+      level = 1;
+      score = 0;
+      nextIndex = 0;
+      timeRemaining = 60;
+      lastFrame = 0;
+      playing = true;
+
+      startButton.disabled = true;
+      message.textContent = "CATCH THE FIRST LETTER!";
+
+      createLetters();
+      updateDisplay();
+
+      animationId = requestAnimationFrame(moveLetters);
+
+      timerId = setInterval(() => {
+        timeRemaining--;
+        updateDisplay();
+
+        if (timeRemaining <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function endGame() {
+      playing = false;
+
+      clearInterval(timerId);
+      cancelAnimationFrame(animationId);
+
+      letters.forEach(letter => {
+        letter.element.disabled = true;
+      });
+
+      startButton.disabled = false;
+      startButton.textContent = "PLAY AGAIN";
+
+      message.textContent =
+        "GAME OVER! FINAL SCORE: " + score +
+        " | LEVEL REACHED: " + level;
+    }
+
+    startButton.addEventListener("click", startGame);
+  </script>
+</body>
+</html>
