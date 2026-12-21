@@ -1,371 +1,492 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chan Min Tun | Professional Profile & CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #14243b;
+      --gold: #a9894b;
+      --gold-light: #e7decb;
+      --bg: #f6f4ef;
+      --paper: #fffdf9;
+      --text: #1f2933;
+      --muted: #5a6573;
+      --tag-bg: #eef2f7;
+      --tag-text: #1f334f;
+      --border: #ddd6c7;
+    }
 
-<title>Brian Chan | Professional Profile</title>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<style>
-:root {
-    --navy: #142b49;
-    --gold: #ad8845;
-    --muted: #586779;
-    --paper: #fffefa;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 32px;
-    background: #e9edf2;
-    color: var(--navy);
-    font-family: Arial, sans-serif;
-}
-
-main {
-    max-width: 1100px;
-    margin: auto;
-    background: var(--paper);
-    border: 1px solid var(--gold);
-    padding: 10px;
-    box-shadow: 0 12px 40px #142b4915;
-}
-
-.certificate {
-    border: 2px solid var(--navy);
-    padding: 38px;
-    position: relative;
-}
-
-header {
-    text-align: center;
-    border-bottom: 1px solid var(--gold);
-    padding-bottom: 26px;
-}
-
-.eyebrow {
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: bold;
-}
-
-.monogram {
-    width: 74px;
-    height: 74px;
-    border: 2px solid var(--gold);
-    outline: 1px solid var(--gold);
-    outline-offset: 5px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    margin: 20px auto;
-    font: 32px Georgia, serif;
-}
-
-h1 {
-    font: clamp(30px, 5vw, 54px) Georgia, serif;
-    margin: 12px 0 4px;
-}
-
-h2 {
-    font-size: 15px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin: 0 0 14px;
-}
-
-p {
-    line-height: 1.65;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.role {
-    font-size: 16px;
-    font-weight: bold;
-    color: var(--navy);
-}
-
-.region {
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: var(--gold);
-}
-
-.intro {
-    text-align: center;
-    max-width: 800px;
-    margin: 22px auto;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.panel {
-    border: 1px solid #dce1e7;
-    border-top: 3px solid var(--gold);
-    padding: 20px;
-}
-
-ul {
-    padding-left: 18px;
-    margin: 0;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.tags span {
-    background: #eef2f6;
-    padding: 8px 10px;
-    font-size: 12px;
-}
-
-.mission {
-    text-align: center;
-    margin: 24px 0;
-    padding: 20px;
-    border-block: 1px solid var(--gold);
-    font: italic 20px Georgia, serif;
-    line-height: 1.5;
-}
-
-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 15px;
-    font-size: 11px;
-    color: var(--muted);
-}
-
-button {
-    background: var(--navy);
-    color: white;
-    border: 0;
-    padding: 10px 18px;
-    cursor: pointer;
-    border-radius: 4px;
-}
-
-@media (max-width: 650px) {
     body {
-        padding: 10px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
     }
 
-    .certificate {
-        padding: 20px;
+    .page {
+      width: 100%;
+      max-width: 210mm;
+      background: var(--paper);
+      border: 1.5px solid var(--navy);
+      padding: 28px 34px 24px;
+      box-shadow: 0 12px 32px rgba(20, 36, 59, 0.08);
+      position: relative;
     }
 
-    .grid {
-        grid-template-columns: 1fr;
+    .inner-border {
+      border: 1px solid var(--gold-light);
+      padding: 24px 28px 20px;
     }
 
-    footer {
-        flex-wrap: wrap;
-    }
-}
-
-@media print {
-    body {
-        padding: 0;
-        background: white;
+    /* Header */
+    .header {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid var(--gold);
     }
 
-    main {
-        box-shadow: none;
-    }
-
-    button {
-        display: none;
-    }
-
-    .panel {
-        break-inside: avoid;
-        padding: 12px;
-    }
-
-    @page {
-        size: A4 landscape;
-        margin: 10mm;
-    }
-
-    .certificate {
-        padding: 20px;
-    }
-
-    .intro {
-        margin: 10px auto;
-    }
-
-    .mission {
-        margin: 12px 0;
-        padding: 10px;
-    }
-
-    header {
-        padding-bottom: 12px;
+    .eyebrow {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
     .monogram {
-        margin: 10px auto;
-        width: 50px;
-        height: 50px;
-        font-size: 22px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      background: #fff;
     }
-}
-</style>
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .contact-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .contact-bar a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .contact-bar a:hover {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    /* Summary */
+    .summary {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+      max-width: 620px;
+      margin: 14px auto;
+      line-height: 1.5;
+    }
+
+    /* Product Strip */
+    .products-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .strip-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 3px;
+      border: 1px solid #dfe5ee;
+    }
+
+    /* 2x2 Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 2.5px solid var(--gold);
+      padding: 13px 15px;
+    }
+
+    .card-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--gold-light);
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .card li {
+      font-size: 10.8px;
+      color: #334155;
+      line-height: 1.45;
+      padding-left: 11px;
+      position: relative;
+      margin-bottom: 5px;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Lower Two Columns: Awards & Education */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .credential-item {
+      font-size: 10.5px;
+      margin-bottom: 6px;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .credential-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .credential-item strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .credential-meta {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* Quote */
+    .quote-box {
+      text-align: center;
+      border-top: 1px solid var(--gold-light);
+      border-bottom: 1px solid var(--gold-light);
+      padding: 12px 18px;
+      margin-bottom: 14px;
+    }
+
+    .quote-box p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 17px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-info {
+      font-size: 9.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .footer-info strong {
+      color: var(--navy);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .btn-print {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background: #1f3656;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 680px) {
+      .page {
+        padding: 14px;
+      }
+      .inner-border {
+        padding: 16px;
+      }
+      .grid,
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 32px;
+      }
+    }
+
+    /* Strict 1-Page A4 Print Rules */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .page {
+        max-width: 100%;
+        box-shadow: none;
+        border: 1.5px solid var(--navy);
+        padding: 14px 18px;
+      }
+      .inner-border {
+        padding: 14px 18px;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card, .credential-item {
+        break-inside: avoid;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-<main>
-<article class="certificate">
-
-    <!-- PROFESSIONAL PROFILE HEADER -->
-
-    <header>
-
-        <div class="eyebrow">
-            Professional Profile &amp; Technical Competencies
-        </div>
-
-        <div class="monogram">BC</div>
-
+  <main class="page">
+    <div class="inner-border">
+      <!-- Header -->
+      <header class="header">
+        <div class="eyebrow">Professional Profile &amp; Technical Competencies</div>
+        <div class="monogram">CMT</div>
         <h1>Chan Min Tun</h1>
-
-        <div class="role">
-            Brian Chan | Digital Appliances Product Support
+        <div class="role">Brian Chan &nbsp;|&nbsp; Assistant Manager &amp; Technical Trainer &nbsp;|&nbsp; Digital Appliances Product Support</div>
+        <div class="subtitle">Singapore &amp; Cambodia Support &nbsp;·&nbsp; Samsung Electronics Singapore Pte. Ltd.</div>
+        <div class="contact-bar">
+          <span>Email: <a href="mailto:chanmintun.biz@gmail.com">chanmintun.biz@gmail.com</a></span>
+          <span>&bull;</span>
+          <span>Contact: xxxx</span>
+          <span>&bull;</span>
+          <span>Singapore</span>
         </div>
+      </header>
 
-        <p class="region">
-            SINGAPORE &amp; CAMBODIA REGIONAL SUPPORT
-        </p>
+      <!-- Summary -->
+      <p class="summary">
+        Technical support professional focused on product reliability, service quality, practical engineering solutions, and continuous improvement across digital appliances and air conditioning service operations.
+      </p>
 
-    </header>
-
-    <!-- ABOUT ME -->
-
-    <p class="intro">
-        Technical support professional focused on product
-        reliability, service quality, practical engineering
-        solutions and continuous improvement across digital
-        appliances and air conditioning service operations.
-    </p>
-
-    <div class="grid">
-
-        <!-- TECHNICAL EXPERTISE -->
-
-        <section class="panel">
-
-            <h2>01 / Technical Expertise</h2>
-
-            <div class="tags">
-                <span>Refrigeration</span>
-                <span>RAC / FJM</span>
-                <span>CAC / DVM</span>
-                <span>Washers &amp; Dryers</span>
-                <span>AirDresser</span>
-                <span>Air Purifiers</span>
-                <span>Vacuum Cleaners</span>
-            </div>
-
-            <p>
-                Fault diagnosis, installation assessment,
-                repair guidance and technical investigation.
-            </p>
-
-        </section>
-
-        <!-- SERVICE MANAGEMENT -->
-
-        <section class="panel">
-
-            <h2>02 / Service Management</h2>
-
-            <ul>
-                <li>ASC technical support and engineer development</li>
-                <li>Repeat repair reduction and HASS/OQC improvement</li>
-                <li>Warranty case analysis and technical escalation</li>
-                <li>Service process standardisation</li>
-            </ul>
-
-        </section>
-
-        <!-- PRODUCT QUALITY -->
-
-        <section class="panel">
-
-            <h2>03 / Product Quality &amp; Readiness</h2>
-
-            <ul>
-                <li>New model launch readiness and CET checks</li>
-                <li>Service parts recommendations and repair guides</li>
-                <li>Factory and HQ improvement follow-up</li>
-                <li>Root cause analysis and field feedback</li>
-            </ul>
-
-        </section>
-
-        <!-- DIGITAL TRANSFORMATION -->
-
-        <section class="panel">
-
-            <h2>04 / Digital Transformation</h2>
-
-            <ul>
-                <li>Service KPI and warranty analysis dashboards</li>
-                <li>Data-driven defect trend monitoring</li>
-                <li>Technical training and educational materials</li>
-                <li>Regional service knowledge sharing</li>
-            </ul>
-
-        </section>
-
-    </div>
-
-    <!-- PROFESSIONAL MISSION -->
-
-    <div class="mission">
-        Turning technical knowledge into reliable service,
-        better repair quality and practical solutions.
-    </div>
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <div>
-            <strong>CHAN MIN TUN (BRIAN CHAN)</strong>
-            <br>
-            Personal professional profile · Not an official certification
+      <!-- Full Product Coverage (No Shortcuts) -->
+      <section class="products-strip" aria-label="Product Coverage">
+        <div class="strip-label">Product Coverage</div>
+        <div class="tags">
+          <span class="tag">Residential Air Conditioners</span>
+          <span class="tag">Commercial Air Conditioners</span>
+          <span class="tag">Refrigeration</span>
+          <span class="tag">Washers &amp; Dryers</span>
+          <span class="tag">AirDresser</span>
+          <span class="tag">Air Purifiers</span>
+          <span class="tag">Vacuum Cleaners</span>
+          <span class="tag">Dishwashers</span>
+          <span class="tag">Cooking Appliances</span>
+          <span class="tag">Water Purifiers</span>
         </div>
+      </section>
 
-        <button onclick="window.print()">
-            Print / Save PDF
-        </button>
+      <!-- Core 2x2 Grid -->
+      <section class="grid">
+        <article class="card">
+          <h2 class="card-title">01 / Technical Expertise</h2>
+          <ul>
+            <li>Fault diagnosis and root-cause troubleshooting</li>
+            <li>Installation and commissioning assessment</li>
+            <li>Field repair guidance and technical investigation</li>
+            <li>SmartThings remote diagnostics and technical escalations</li>
+          </ul>
+        </article>
 
-    </footer>
+        <article class="card">
+          <h2 class="card-title">02 / Service Management</h2>
+          <ul>
+            <li>ASC technical support and engineer development</li>
+            <li>Repeat repair reduction and HASS/OQC improvement</li>
+            <li>Warranty case analysis, policy updates, and escalation</li>
+            <li>Service process standardisation across operations</li>
+          </ul>
+        </article>
 
-</article>
-</main>
+        <article class="card">
+          <h2 class="card-title">03 / Product Quality &amp; Readiness</h2>
+          <ul>
+            <li>New model launch readiness and CET checks</li>
+            <li>Service parts recommendations, repair guides, and bulletins</li>
+            <li>Factory and HQ quality improvement follow-up</li>
+            <li>Root cause analysis and structured field feedback</li>
+          </ul>
+        </article>
 
+        <article class="card">
+          <h2 class="card-title">04 / Digital Transformation</h2>
+          <ul>
+            <li>Service KPI and warranty analysis dashboards</li>
+            <li>Data-driven defect trend monitoring and reporting</li>
+            <li>Technical training and educational materials</li>
+            <li>Service knowledge sharing and team enablement</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Awards & Education -->
+      <section class="lower-grid">
+        <article class="card">
+          <h2 class="card-title">05 / Awards &amp; Recognition</h2>
+          <div class="credential-item">
+            <strong>Best Quality Innovation Expert Award</strong> (2023)<br />
+            <span class="credential-meta">Samsung Electronics Co., Ltd.</span>
+          </div>
+          <div class="credential-item">
+            <strong>Raised the Bar Award</strong> (2023)<br />
+            <span class="credential-meta">Samsung Electronics Singapore Pte. Ltd.</span>
+          </div>
+          <div class="credential-item">
+            <strong>STAR STAFF Award</strong> (2018)<br />
+            <span class="credential-meta">Samsung Asia Pte. Ltd.</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 class="card-title">06 / Education</h2>
+          <div class="credential-item">
+            <strong>Bachelor’s Degree</strong><br />
+            <span class="credential-meta">Mandalay Technological University</span>
+          </div>
+          <div class="credential-item" style="margin-top: 10px;">
+            <strong>Current Role Focus</strong><br />
+            <span class="credential-meta">Assistant Manager &amp; Lead Technical Trainer — Field Engineer &amp; ASC Enablement</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Quote -->
+      <div class="quote-box">
+        <p>“Turning technical expertise into reliable service, first-time fix quality, and practical field solutions.”</p>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-info">
+          <strong>Chan Min Tun (Brian Chan)</strong><br />
+          Digital Appliances Product Support &nbsp;·&nbsp; chanmintun.biz@gmail.com
+        </div>
+        <button class="btn-print no-print" onclick="window.print()">Print / Save PDF</button>
+      </footer>
+    </div>
+  </main>
 </body>
 </html>
